@@ -1,0 +1,19 @@
+[package]
+name = "tale-python"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.89"
+description = "Python bindings for tale"
+license = "MIT"
+publish = false
+
+# Its own crate so that the shared object exists only here. A `cdylib` in
+# the library crate is built by every consumer that depends on it, and
+# Cargo cannot make `crate-type` conditional on a feature.
+[lib]
+name = "tale_python"
+crate-type = ["cdylib"]
+
+[dependencies]
+tale = { package = "filetale", path = "../.." }
+pyo3 = { version = "0.23", features = ["extension-module", "abi3-py310"] }

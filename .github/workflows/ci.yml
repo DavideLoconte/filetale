@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Build, test, lint (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Same set release.yml ships for: if a platform can't build a
+        # release artifact here, it shouldn't get a tag published for it
+        # either.
+        include:
+          - { runner: ubuntu-latest, target: x86_64-unknown-linux-gnu }
+          - { runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+          - { runner: macos-14, target: aarch64-apple-darwin }
+          - { runner: windows-latest, target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      # The library is what most consumers get, so check it builds without
+      # the CLI feature and its 17 clap crates.
+      - run: cargo check --lib
+      # Everything else needs `cli`, or `required-features` silently skips
+      # the binary and the tests inside it.
+      - run: cargo build --all-targets --features cli
+      - run: cargo test --features cli
+      - run: cargo clippy --all-targets --features cli -- -D warnings
+      # Formatting isn't platform-dependent: checking it on every runner
+      # would only repeat the same result four times.
+      - if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: cargo fmt --check
+
+  bench:
+    name: Volume benchmark
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      # Pull requests run a small volume to keep review cycles fast. Pushes
+      # to main and manual runs do the full 2 GiB.
+      - name: Pick target volume
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "TALE_BENCH_BYTES=$((128 * 1024 * 1024))" >> "$GITHUB_ENV"
+          else
+            echo "TALE_BENCH_BYTES=$((2 * 1024 * 1024 * 1024))" >> "$GITHUB_ENV"
+          fi
+          echo "TALE_BENCH_DIR=${{ runner.temp }}/tale-bench" >> "$GITHUB_ENV"
+
+      - name: Free disk space report
+        run: df -h "${{ runner.temp }}"
+
+      - name: Run volume benchmark
+        run: cargo bench --bench volume | tee bench-results.txt
+
+      - name: Disk usage after the run
+        if: always()
+        run: df -h "${{ runner.temp }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-results
+          path: bench-results.txt
+
+  python:
+    name: Python bindings (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-latest, target: x86_64-unknown-linux-gnu }
+          - { runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+          - { runner: macos-14, target: aarch64-apple-darwin }
+          - { runner: windows-latest, target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: py-${{ matrix.target }}
+      # Pinned to the abi3 floor in bindings/python/Cargo.toml: if the
+      # bindings ever stop working on the oldest Python the wheels claim
+      # to support, this is what catches it.
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      # Not `maturin develop`: that one insists on an activated virtualenv,
+      # which a CI runner has no reason to have. `pip install .` drives the
+      # same maturin build through pyproject.toml, and is what an
+      # installing user runs anyway.
+      - run: pip install . pytest
+      - run: pytest python/tests

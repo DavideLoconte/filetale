@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" width="100%" height="100%">
+  <defs>
+    <!-- Paper Gradient -->
+    <linearGradient id="logo-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf7f2" />
+      <stop offset="100%" stop-color="#ede6dc" />
+    </linearGradient>
+
+    <!-- Terracotta Vermilion Gradient -->
+    <linearGradient id="logo-vermilion" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+
+    <style>
+      .logo-text-file {
+        fill: #18181b;
+      }
+      .logo-text-sub {
+        fill: #71717a;
+      }
+      @media (prefers-color-scheme: dark) {
+        .logo-text-file {
+          fill: #faf7f2;
+        }
+        .logo-text-sub {
+          fill: #a1a1aa;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- ICON LOCKUP (Left) scaled to fit cleanly -->
+  <g transform="translate(16, 12) scale(0.42)">
+    <!-- Document Body -->
+    <path d="
+      M 40 16
+      L 220 16
+      L 280 76
+      L 280 324
+      A 20 20 0 0 1 260 344
+      L 40 344
+      A 20 20 0 0 1 20 324
+      L 20 36
+      A 20 20 0 0 1 40 16
+      Z"
+      fill="url(#logo-paper)"
+      stroke="#d6cdbe"
+      stroke-width="5"
+    />
+
+    <!-- Corner Flap -->
+    <path d="
+      M 220 16
+      L 220 58
+      A 18 18 0 0 0 238 76
+      L 280 76
+      Z"
+      fill="#dfd7cb"
+      stroke="#cec3b3"
+      stroke-width="4"
+    />
+
+    <!-- Diff Lines -->
+    <g opacity="0.88">
+      <rect x="52" y="70" width="56" height="12" rx="6" fill="#27272a" />
+      <rect x="52" y="118" width="46" height="12" rx="6" fill="#2d6a4f" opacity="0.95" />
+      <rect x="52" y="166" width="54" height="12" rx="6" fill="#71717a" opacity="0.6" />
+      <rect x="52" y="214" width="50" height="12" rx="6" fill="#c2410c" opacity="0.9" />
+      <rect x="52" y="262" width="38" height="12" rx="6" fill="#a1a1aa" opacity="0.5" />
+    </g>
+
+    <!-- Branch Connector -->
+    <path d="M 164 220 C 164 175, 224 185, 224 140 L 224 100"
+      fill="none" stroke="#c2410c" stroke-width="8" stroke-linecap="round" />
+
+    <!-- Mainline Spine -->
+    <path d="M 164 280 L 164 74"
+      fill="none" stroke="#18181b" stroke-width="9" stroke-linecap="round" />
+
+    <!-- Commit Nodes -->
+    <circle cx="164" cy="280" r="16" fill="#ede6dc" stroke="#18181b" stroke-width="6" />
+    <circle cx="164" cy="280" r="6" fill="#18181b" />
+
+    <circle cx="164" cy="220" r="14" fill="#ede6dc" stroke="#18181b" stroke-width="5" />
+    <circle cx="164" cy="220" r="5" fill="#18181b" />
+
+    <circle cx="164" cy="146" r="13" fill="#ede6dc" stroke="#18181b" stroke-width="5" />
+    <circle cx="164" cy="146" r="5" fill="#2d6a4f" />
+
+    <circle cx="164" cy="74" r="19" fill="url(#logo-vermilion)" />
+    <circle cx="164" cy="74" r="7" fill="#faf7f2" />
+
+    <circle cx="224" cy="140" r="13" fill="#ede6dc" stroke="#c2410c" stroke-width="5" />
+    <circle cx="224" cy="94" r="16" fill="#ede6dc" stroke="#c2410c" stroke-width="5" />
+    <circle cx="224" cy="94" r="6" fill="#18181b" />
+  </g>
+
+  <!-- TYPOGRAPHY (Right) -->
+  <g transform="translate(180, 96)">
+    <!-- Wordmark -->
+    <text class="logo-text-file" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="64" font-weight="400" letter-spacing="-1.5">
+      file<tspan font-weight="800" fill="url(#logo-vermilion)">tale</tspan>
+    </text>
+
+    <!-- Subtitle / Tagline -->
+    <text class="logo-text-sub" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14.5" font-weight="600" letter-spacing="2">
+      TRANSACTION TREE FOR DOCUMENTS
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+/target
+__pycache__/
+*.so
+*.pyd
+.venv/
+dist/
+
+.claude/
+TODO.md

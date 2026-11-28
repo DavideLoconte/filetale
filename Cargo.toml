@@ -1,0 +1,51 @@
+[package]
+name = "filetale"
+version = "0.0.1"
+edition = "2024"
+# Edition 2024 needs 1.85, the let-chains in source.rs, tale.rs and
+# checkout.rs need 1.88, and `File::try_lock` needs 1.89. Without this an
+# older toolchain fails on a parse error instead of saying which version it
+# wants.
+rust-version = "1.89"
+description = "A transaction tree for tracking edits to text documents, with per-line blame"
+license = "MIT"
+repository = "https://github.com/DavideLoconte/filetale"
+documentation = "https://docs.rs/filetale"
+readme = "README.md"
+keywords = ["versioning", "audit-trail", "tree", "traceability", "blame"]
+categories = ["data-structures", "filesystem"]
+# The Python bindings live in their own unpublished crate, so their tests
+# and packaging are not part of what crates.io serves.
+exclude = ["bindings/", "python/", "benches/", ".github/", ".claude/", "pyproject.toml", "TODO.md", "RELEASE.md"]
+
+[workspace]
+members = ["bindings/python"]
+# The bindings crate is built only when asked for, so a plain `cargo build`
+# here stays a library and a CLI.
+default-members = ["."]
+
+[dependencies]
+blake3 = "1"
+zstd = "0.13"
+clap = { version = "4", features = ["derive"], optional = true }
+
+[features]
+# The CLI is the only thing that wants clap, and it drags in 17 crates. A
+# library consumer gets none of them unless it asks for the binary.
+cli = ["dep:clap"]
+
+[[bin]]
+name = "tale"
+path = "src/bin/tale/main.rs"
+required-features = ["cli"]
+
+# Drives the compiled binary via CARGO_BIN_EXE_tale. Only compiles alongside
+# the binary above.
+[[test]]
+name = "cli"
+path = "tests/cli.rs"
+required-features = ["cli"]
+
+[[bench]]
+name = "volume"
+harness = false

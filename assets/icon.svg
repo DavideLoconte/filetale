@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Paper Gradient -->
+    <linearGradient id="icon-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf7f2" />
+      <stop offset="100%" stop-color="#ede6dc" />
+    </linearGradient>
+
+    <!-- Corner Flap Gradient -->
+    <linearGradient id="icon-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfd7cb" />
+      <stop offset="100%" stop-color="#cec3b3" />
+    </linearGradient>
+
+    <!-- Terracotta Vermilion Seal Gradient -->
+    <linearGradient id="icon-vermilion" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+
+    <filter id="icon-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#09090b" flood-opacity="0.35" />
+    </filter>
+
+    <filter id="icon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Document Sheet (Transparent Canvas) -->
+  <g filter="url(#icon-shadow)">
+    <!-- Sheet Body with Folded Top-Right Corner -->
+    <!-- Box: x=106..406 (width=300), y=64..448 (height=384), corner cut at (336,64) -> (406,134) -->
+    <path d="
+      M 134 64
+      L 336 64
+      L 406 134
+      L 406 420
+      A 28 28 0 0 1 378 448
+      L 134 448
+      A 28 28 0 0 1 106 420
+      L 106 92
+      A 28 28 0 0 1 134 64
+      Z"
+      fill="url(#icon-paper)"
+      stroke="#d6cdbe"
+      stroke-width="2.5"
+    />
+
+    <!-- Folded Flap -->
+    <path d="
+      M 336 64
+      L 336 112
+      A 22 22 0 0 0 358 134
+      L 406 134
+      Z"
+      fill="url(#icon-fold)"
+      stroke="#cec3b3"
+      stroke-width="2"
+    />
+  </g>
+
+  <!-- Left: Inked Text & Diff Markings -->
+  <g opacity="0.88">
+    <rect x="144" y="128" width="68" height="8" rx="4" fill="#27272a" />
+    <!-- Sage green addition -->
+    <rect x="144" y="186" width="56" height="8" rx="4" fill="#2d6a4f" opacity="0.95" />
+    <rect x="144" y="244" width="66" height="8" rx="4" fill="#71717a" opacity="0.6" />
+    <!-- Terracotta update -->
+    <rect x="144" y="302" width="62" height="8" rx="4" fill="#c2410c" opacity="0.9" />
+    <rect x="144" y="360" width="46" height="8" rx="4" fill="#a1a1aa" opacity="0.5" />
+
+    <!-- Gutter markers -->
+    <circle cx="128" cy="132" r="3" fill="#71717a" />
+    <circle cx="128" cy="190" r="3" fill="#2d6a4f" />
+    <circle cx="128" cy="248" r="3" fill="#71717a" />
+    <circle cx="128" cy="306" r="3" fill="#c2410c" />
+    <circle cx="128" cy="364" r="3" fill="#a1a1aa" />
+  </g>
+
+  <!-- Diff connecting hairlines -->
+  <path d="M 212 190 L 256 190" stroke="#2d6a4f" stroke-width="1.8" stroke-dasharray="2.5 3.5" opacity="0.6" />
+  <path d="M 218 306 C 236 306, 246 295, 260 284" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="2.5 3.5" opacity="0.5" />
+
+  <!-- Right: Inked Transaction Tree -->
+  <g>
+    <!-- Branch Connector -->
+    <path d="
+      M 272 310
+      C 272 254, 344 266, 344 212
+      L 344 162"
+      fill="none"
+      stroke="#c2410c"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+
+    <!-- Mainline Spine -->
+    <path d="M 272 384 L 272 132"
+      fill="none"
+      stroke="#18181b"
+      stroke-width="5.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Root Node -->
+    <circle cx="272" cy="384" r="12" fill="#ede6dc" stroke="#18181b" stroke-width="3.5" />
+    <circle cx="272" cy="384" r="5" fill="#18181b" />
+
+    <!-- Fork Point -->
+    <circle cx="272" cy="310" r="10" fill="#ede6dc" stroke="#18181b" stroke-width="3" />
+    <circle cx="272" cy="310" r="4" fill="#18181b" />
+
+    <!-- Commit 2 -->
+    <circle cx="272" cy="222" r="10" fill="#ede6dc" stroke="#18181b" stroke-width="3" />
+    <circle cx="272" cy="222" r="4" fill="#2d6a4f" />
+
+    <!-- Head Node (Wax Seal Stamp Vermilion) -->
+    <circle cx="272" cy="132" r="19" fill="none" stroke="#ea580c" stroke-width="1.8" opacity="0.4" />
+    <circle cx="272" cy="132" r="13" fill="url(#icon-vermilion)" filter="url(#icon-glow)" opacity="0.75" />
+    <circle cx="272" cy="132" r="13" fill="url(#icon-vermilion)" />
+    <circle cx="272" cy="132" r="5" fill="#faf7f2" />
+
+    <!-- Branch Node -->
+    <circle cx="344" cy="212" r="9.5" fill="#ede6dc" stroke="#c2410c" stroke-width="3" />
+    <circle cx="344" cy="212" r="4" fill="#c2410c" />
+
+    <!-- Branch Head -->
+    <circle cx="344" cy="154" r="12" fill="#ede6dc" stroke="#c2410c" stroke-width="3.5" />
+    <circle cx="344" cy="154" r="5" fill="#18181b" />
+  </g>
+
+  <!-- Editorial Archive Label -->
+  <g opacity="0.6" transform="translate(144, 414)">
+    <circle cx="4" cy="4" r="3" fill="#c2410c" />
+    <text x="14" y="7.5" font-family="'Georgia', serif" font-size="10" font-weight="700" fill="#52525b" letter-spacing="2">ARCHIVE .TALE</text>
+  </g>
+</svg>

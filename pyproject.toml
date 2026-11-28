@@ -1,0 +1,36 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "filetale"
+description = "A transaction tree for tracking edits to text documents, with per-line blame"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Davide Loconte" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+]
+dynamic = ["version"]
+
+[tool.maturin]
+manifest-path = "bindings/python/Cargo.toml"
+module-name = "filetale"
+# The library's manifest names a bench target whose file its crates.io
+# `exclude` leaves out. The sdist copies that manifest as it is, so without
+# the file cargo cannot even parse it.
+include = [{ path = "benches/volume.rs", format = "sdist" }]
+
+[project.urls]
+Repository = "https://github.com/DavideLoconte/filetale"
+Documentation = "https://docs.rs/filetale"
